@@ -1,12 +1,14 @@
 package Model
 
 type NameModel struct {
-	Name string
+	Name string `json:"Name" binding:"required"`
 }
 
 type ModelStruct struct {
 }
 
-func InitializeModel() (ModelStruct, error) {
-	return ModelStruct{}, nil
+// Initializer function
+func Initialize() (ModelStruct, error) {
+	mdl := ModelStruct{}
+	return mdl, nil
 }

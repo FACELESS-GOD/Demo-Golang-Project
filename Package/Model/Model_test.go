@@ -18,14 +18,14 @@ func TestModel(testingObj *testing.T) {
 
 // Test funct to test the initalizationModel function of the Model package
 func (Ts *TestStruct) TestInitialize() {
-	obj, err := InitializeModel()
+	obj, err := Initialize()
 	Ts.NotNil(obj, "Test Failed: func=TestInitialize msg=Null object recieved!.")
 	Ts.Nil(err)
 }
 
 // Test funct to test the TestProcessor function of the Model package
 func (Ts *TestStruct) TestProcessor() {
-	testModel, err := InitializeModel()
+	testModel, err := Initialize()
 	if err != nil {
 		Ts.FailNowf("Test Failed: func=TestProcessor msg=%s", err.Error())
 	}
