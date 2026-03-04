@@ -1,4 +1,4 @@
-package controller
+package Controller
 
 import (
 	"github.com/FACELESS-GOD/Demo-Golang-Project.git/Package/Model"
@@ -24,24 +24,23 @@ func (Ctrl *ControllerStruct) NameProcessor(GinCtx *gin.Context) {
 	bodyData := Model.NameModel{}
 	err := GinCtx.BindJSON(&bodyData)
 	if err != nil {
-		Ctrl.CustomErrorResponse(GinCtx, err)
+		Ctrl.customErrorResponse(GinCtx, err)
 		return
 	}
 
 	currData := bodyData.Name
 
-	err = Ctrl.ProcessData(&bodyData)
+	err = Ctrl.processData(&bodyData)
 
 	if err != nil {
-		Ctrl.CustomErrorResponse(GinCtx, err)
+		Ctrl.customErrorResponse(GinCtx, err)
 		return
 	}
 
 	if len(bodyData.Name) < len(currData) {
-		Ctrl.StandardErrorResponse(GinCtx)
+		Ctrl.standardErrorResponse(GinCtx)
 		return
 	}
 
 	GinCtx.JSON(200, bodyData)
-	return
 }

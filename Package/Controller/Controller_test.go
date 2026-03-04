@@ -1,4 +1,4 @@
-package controller
+package Controller
 
 import (
 	"testing"
@@ -44,7 +44,7 @@ func (Ts *TestStruct) TestInitialize() {
 
 func (Ts *TestStruct) TestProcessData() {
 	test := Model.NameModel{Name: "M"}
-	err := Ts.Ctrl.ProcessData(&test)
+	err := Ts.Ctrl.processData(&test)
 	if err != nil {
 		Ts.FailNowf("Test Failed: func=TestProcessData msg=%s", err.Error())
 	}

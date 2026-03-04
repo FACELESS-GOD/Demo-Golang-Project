@@ -1,4 +1,4 @@
-package controller
+package Controller
 
 import (
 	"errors"
@@ -11,7 +11,7 @@ import (
 // This function will be the one that will call the respective functions in the model
 //
 // The Model function "Processor" will update the underlyting object directly or return err
-func (Ctrl *ControllerStruct) ProcessData(Data *Model.NameModel) error {
+func (Ctrl *ControllerStruct) processData(Data *Model.NameModel) error {
 	if Data == nil {
 		return errors.New("Invalid Data!")
 	}
@@ -28,7 +28,7 @@ func (Ctrl *ControllerStruct) ProcessData(Data *Model.NameModel) error {
 // It will add two parameter in header
 // 1) Errors - List of Errors
 // 2) IsAnyError - Boolean to show whether the error is occured or not
-func (Ctrl *ControllerStruct) StandardErrorResponse(GinCtx *gin.Context) {
+func (Ctrl *ControllerStruct) standardErrorResponse(GinCtx *gin.Context) {
 	if GinCtx == nil {
 		panic("Error Occured with gin Object!")
 	}
@@ -45,7 +45,7 @@ func (Ctrl *ControllerStruct) StandardErrorResponse(GinCtx *gin.Context) {
 // It will add two parameter in header
 // 1) Errors - List of Errors
 // 2) IsAnyError - Boolean to show whether the error is occured or not
-func (Ctrl *ControllerStruct) CustomErrorResponse(GinCtx *gin.Context, args ...interface{}) {
+func (Ctrl *ControllerStruct) customErrorResponse(GinCtx *gin.Context, args ...interface{}) {
 	if GinCtx == nil {
 		panic("Error Occured with gin Object!")
 	}
